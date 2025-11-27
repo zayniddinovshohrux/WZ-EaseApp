@@ -1,0 +1,283 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+body{
+    background: #0d0d0d;
+    font-family:Arial, Helvetica, sans-serif;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+    justify-content: center;
+    align-items: center;
+}
+
+
+nav{
+    background: #f0bb2b;
+    box-shadow: 0 0 10px #f0bb2b68;
+    padding: 15px;
+    color: #fff;
+    text-align: center;
+    position: sticky;
+    top: 10px;
+    z-index: 999;
+    border-radius: 10px;
+}
+
+nav h3{
+    text-shadow: 0 0 4px #13131361;
+}
+
+.widgets img{
+    width: 80px;
+    position: relative;
+    top: -6px;
+   
+}
+
+.widgets{
+    display: flex;
+    flex-wrap:wrap ;
+    gap: 20px;
+    position: relative;
+    margin: auto;
+    top: 40px;
+    align-items: center;
+    justify-content: center;
+    width: 520px;
+}
+
+.widget{
+    width: 150px;
+    height: 110px;
+    border-radius:20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #92929209;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 10px;
+    transition: background-color 0.5s ease, transform 0.5s ease;
+    cursor: pointer;
+    z-index: 10;
+}  
+
+.widget a{
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(44, 44, 44, 0.514);
+}
+
+.widget:hover{
+    transform: scale(1.15);
+    transition: 0.5s;
+
+}
+
+.widget_name{
+    font-size: 10px;
+}
+
+
+@media (max-width: 435px){
+    .widget{
+        
+        width: 130px;
+    }
+}
+
+@media (max-width: 528px){
+    .widgets{
+        width: 320px;
+        gap: 15px;
+    }
+    
+    .widget{
+        width: 96px;
+        height: 63px;
+        margin-bottom: -4px;
+    }
+
+    .widgets img{
+        width: 40px;
+    }
+
+    nav{
+        margin: 0 12px;
+    }
+}
+
+.footer{
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    z-index: 999;
+}
+
+
+.footer .menu{
+    flex-wrap: wrap;
+    background: #b9b9b90f;
+    backdrop-filter: blur(100px);
+    -webkit-backdrop-filter: blur(100px);
+    padding: 10px;
+    font-size: 18px;
+    box-shadow: 0 0 4px #636363c0;
+    margin-top: 70px;
+    height: 100%;   
+    
+}
+
+.menu a{
+    color:#fff ;
+}
+
+
+.menu-box{
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#slider {
+    display: flex;
+    gap: 100px;
+}
+
+#slider img {
+   width: 320px;
+    transition: opacity 1s ease-in-out;
+    z-index:3;
+    opacity: 0;
+    position: absolute;
+    top: 250px;
+    margin-left: 120px;
+    
+}
+
+.show2{
+    position: absolute;
+    right: 120px;
+}
+
+.none_img{
+    display: none;
+}
+
+.tag h1{
+    margin-top: 90px;
+    font-size: 190px;
+    font-family: "Permanent Marker", cursive;
+    color: #f0bb2b;
+}
+
+.tag{
+    text-align: center;
+}
+
+#slider img.active {
+    opacity: 1;
+}
+
+@media (max-width: 528px){
+    #slider img{
+        width: 210px;
+        margin-left: -10px;
+    }
+
+    #slider{
+        margin-top: 40px;
+    }
+
+    .nout{
+        display: none;
+    }
+
+    .tag h1{
+        margin-top: 40px;
+    }
+
+    .footer .menu{
+        margin-top: 200px;
+    }
+
+    .menu-box{
+        display: flex;
+        gap: 75px;
+        justify-content: center;
+        align-items: center;
+        margin-left: 65px;
+    }
+
+
+    .show2{
+        position: absolute;
+        right: 0;
+    }
+
+    .footer .menu li{
+        font-size: 24px;
+        
+        text-align: center;
+    }
+}
+
+
+/*  */
+
+
+/* Popup asosiy style */
+.popup {
+    display: none; /* Boshlanishda yashirin */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px); /* Orqa fonni blur qiladi */
+    background-color: rgba(0,0,0,0.5);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background-color: #1e1e1e;
+    color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+}
+
+.popup-content h2 {
+    margin-bottom: 10px;
+    font-family: 'Permanent Marker', cursive;
+}
+
+.popup-content p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Close tugma */
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    color: #fff;
+}
